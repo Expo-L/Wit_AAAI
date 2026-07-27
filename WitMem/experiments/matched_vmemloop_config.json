@@ -1,0 +1,38 @@
+{
+  "protocol": {
+    "domains": ["helpdesk", "runbook", "incident"],
+    "seeds": [0, 1, 2],
+    "passes": 2,
+    "affected_fraction": 0.5,
+    "retrieval_k": 4,
+    "feedback": "resolution",
+    "models": [
+      {"id": "deepseek-chat", "provider": "deepseek", "model": "deepseek-chat"},
+      {"id": "qwen2.5-7b-local", "provider": "local", "model": "Qwen2.5-7B-Instruct"}
+    ]
+  },
+  "regimes": [
+    "no_memory",
+    "ungoverned",
+    "verdict_neutral",
+    "verdict_harsh",
+    "content_gate",
+    "provenance_gate",
+    "multi_verifier",
+    "witmem",
+    "oracle_refgov"
+  ],
+  "metrics": [
+    "affected_recovery",
+    "clean_success",
+    "false_promotion_rate",
+    "false_revocation_rate",
+    "recovery_debt",
+    "good_memory_promotion_rate",
+    "witness_calls"
+  ],
+  "notes": {
+    "oracle_refgov": "Upper-bound reference; excluded from ordinary baseline ranking.",
+    "qa_table": "StrategyQA/GSM8K/ARC-C remains supporting robustness evidence, not the core SOTA claim."
+  }
+}

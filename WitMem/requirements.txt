@@ -1,0 +1,7 @@
+# WitMem 依赖（Python 3.12，从 MemHarm requirements 精简）
+# 安装: pip install -r requirements.txt
+# 注意：memharm 包本身经 sys.path 引用 ../MemHarm，不在此安装
+
+openai==2.45.0          # LLM API（经 memharm/llm.py，OpenAI 兼容接口）
+requests==2.34.2        # memharm/llm.py 的 GPT 中转路径依赖（import 需要）
+python-dotenv==1.2.2    # memharm/llm.py 加载 ../MemHarm/.env

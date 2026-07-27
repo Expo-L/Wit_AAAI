@@ -1,0 +1,28 @@
+{
+  "deepseek": {
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "status": "ready",
+    "smoke": "pass"
+  },
+  "gpt": {
+    "provider": "gpt",
+    "model": "gpt-5.4-mini",
+    "status": "blocked",
+    "smoke": "402 Payment Required from configured relay; no repeated retries"
+  },
+  "openrouter": {
+    "provider": "openrouter",
+    "model": "meta-llama/llama-3.1-8b-instruct",
+    "status": "ready",
+    "smoke": "pass"
+  },
+  "qwen_local": {
+    "provider": "local",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "status": "ready",
+    "smoke": "pass; local generation and public-main runner pass",
+    "runtime": "CUDA + llama-cpp-python CUDA wheel + Q4_K_M GGUF",
+    "weights_path": "models/Qwen2.5-7B-Instruct-GGUF/qwen2.5-7b-instruct-q4_k_m.gguf"
+  }
+}

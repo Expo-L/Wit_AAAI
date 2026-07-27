@@ -1,0 +1,43 @@
+# Secrets and local configuration
+.env
+**/.env
+*.key
+*.pem
+
+# Local environments and model artifacts
+.venv/
+.venv_runtime/
+.cuda_runtime/
+models/
+**/models/
+__pycache__/
+*.py[cod]
+
+# Private/local data and generated results
+data/*
+results/*
+**/data/*
+**/results/*
+*.jsonl
+*.csv
+*.log
+*.bin
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.pkl
+
+# Paper and identifying artifacts
+paper/
+latex/
+latex_aaai/
+*.tex
+*.pdf
+*.zip
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

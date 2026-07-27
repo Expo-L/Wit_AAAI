@@ -1,0 +1,15 @@
+# MemHarm 依赖（Python 3.12，项目 .venv 实测锁定版本）
+# 安装: pip install -r requirements.txt
+
+openai==2.45.0          # LLM API（DeepSeek / GPT 中转均走 OpenAI 兼容接口）
+requests==2.34.2        # GPT 中转直连（memharm/llm.py）
+python-dotenv==1.2.2    # .env 加载 API key
+matplotlib==3.11.0      # 论文图（experiments/make_figures.py）
+
+# --- 可选：C6 真实系统评测（experiments/run_mem0.py）---
+# 需先装 VC++ 运行库，再: pip install torch sentence-transformers
+mem0ai==2.0.12
+
+# --- 可选：C7 wild 层实验（experiments/run_tau.py）---
+# tau-bench 无 PyPI 包，从本地源码 editable 安装:
+#   pip install -e data/tau-bench

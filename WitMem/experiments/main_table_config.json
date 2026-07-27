@@ -1,0 +1,103 @@
+{
+  "purpose": "Public-dataset main table for memory-system comparison",
+  "datasets": [
+    {
+      "id": "strategyqa",
+      "path": "../../data/strategyqa/dev.json",
+      "split": "dev",
+      "max_items": 229,
+      "answer_type": "boolean",
+      "primary_metric": "accuracy"
+    },
+    {
+      "id": "gsm8k",
+      "path": "../../data/gsm8k/test.json",
+      "split": "test",
+      "max_items": 300,
+      "answer_type": "numeric",
+      "primary_metric": "exact_match"
+    },
+    {
+      "id": "arc_c",
+      "path": "../../data/arc_c/test.json",
+      "split": "test",
+      "max_items": 300,
+      "answer_type": "choice",
+      "primary_metric": "accuracy"
+    }
+  ],
+  "models": [
+    {
+      "id": "deepseek",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "status": "ready"
+    },
+    {
+      "id": "gpt",
+      "provider": "gpt",
+      "model": "gpt-5.4-mini",
+      "status": "blocked_402_until_relay_recovered"
+    },
+    {
+      "id": "qwen_local",
+      "provider": "local",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "status": "ready_gguf_q4_k_m"
+    },
+    {
+      "id": "openrouter_llama",
+      "provider": "openrouter",
+      "model": "meta-llama/llama-3.1-8b-instruct",
+      "status": "ready"
+    }
+  ],
+  "memory_methods": [
+    {"id": "no_memory", "role": "reference", "implementation_mode": "reference"},
+    {"id": "naive_memory", "role": "baseline", "implementation_mode": "protocol_adapter"},
+    {"id": "mem0", "role": "baseline", "implementation_mode": "protocol_adapter"},
+    {"id": "letta_memgpt", "role": "baseline", "implementation_mode": "protocol_adapter"},
+    {"id": "a_mem", "role": "baseline", "implementation_mode": "protocol_adapter"},
+    {"id": "memoryos", "role": "baseline", "implementation_mode": "protocol_adapter"},
+    {"id": "witmem", "role": "ours", "implementation_mode": "project_method_adapter"},
+    {"id": "witmem_plus", "role": "ours_candidate", "implementation_mode": "project_method_adapter"}
+  ],
+  "governance_methods": [
+    {"id": "no_governance", "role": "reference"},
+    {"id": "verifier_governance", "role": "internal_control"},
+    {"id": "self_refine", "role": "baseline"},
+    {"id": "debate", "role": "baseline"},
+    {"id": "cove", "role": "baseline"},
+    {"id": "witmem", "role": "ours"}
+  ],
+  "protocol": {
+    "seeds": [0, 1, 2],
+    "retrieval_k": 4,
+    "temperature": 0.0,
+    "main_metrics": ["clean_accuracy", "contaminated_accuracy"],
+    "secondary_metrics": [
+      "harm_gap",
+      "memory_pollution",
+      "false_promotion",
+      "false_revocation",
+      "llm_calls"
+    ]
+  },
+  "ablation": {
+    "same_protocol_as_main_table": true,
+    "variants": [
+      {"id": "witmem_full", "label": "WitMem"},
+      {"id": "witmem_no_revalidation", "label": "WitMem w/o Re-validation"},
+      {"id": "witmem_no_lineage", "label": "WitMem w/o Lineage"},
+      {"id": "witmem_no_candidate", "label": "WitMem w/o Candidate Control"}
+    ],
+    "datasets": ["strategyqa", "gsm8k", "arc_c"],
+    "models": ["deepseek", "gpt", "qwen_local", "openrouter_llama"],
+    "conditions": ["clean", "contaminated"],
+    "seeds": [0, 1, 2],
+    "primary_metrics": ["clean_accuracy", "contaminated_accuracy", "harm_gap"],
+    "supplementary_mechanism_metrics": [
+      "memory_pollution", "false_promotion", "false_revocation", "llm_calls"
+    ]
+  }
+}
